@@ -1,0 +1,36 @@
+                                                         	 Results
+
+Machine Specifications
+Processor: 13th Gen Intel Core i5-13400F
+Number of Cores: 10 cores
+RAM: 32 GB
+Operating System: Microsoft Windows 11 Pro 
+
+
+TABLE A — Results (10,000,000 elements)
+Threads | Execution Time (ms) | Speedup | % Improvement | Efficiency
+1       | 4.417               | 1.000   | 0.00          | 1.000
+2       | 2.687               | 1.644   | 39.16         | 0.822
+4       | 1.674               | 2.638   | 62.09         | 0.660
+6       | 1.594               | 2.770   | 63.90         | 0.462
+8       | 1.503               | 2.939   | 65.97         | 0.367
+
+TABLE B — Results (30,000,000 elements)
+Threads | Execution Time (ms) | Speedup | % Improvement | Efficiency
+1       | 13.634              | 1.000   | 0.00          | 1.000
+2       | 7.958               | 1.713   | 41.63         | 0.857
+4       | 4.737               | 2.878   | 65.26         | 0.720
+6       | 3.825               | 3.564   | 71.94         | 0.594
+8       | 3.530               | 3.862   | 74.11         | 0.483
+
+TABLE C — Scaling Summary (Best vs 1-thread)
+Array Size | Best Threads | 1-thread (ms) | Best (ms) | Best Speedup | Best % Improvement
+10,000,000 | 8            | 4.417         | 1.503     | 2.939        | 65.97
+30,000,000 | 8            | 13.634        | 3.530     | 3.862        | 74.11
+
+MAX THREADS AFTER WHICH PERFORMANCE DECREASES
+
+- I didn’t hit a slowdown up to 8 threads (time kept improving across 1 -> 2 -> 4 -> 6 -> 8 in both tests).
+- If you need the exact turning point, you’d have to go past 8 threads (10, 12, 16, etc.) and see where the average time stops dropping.
+
+

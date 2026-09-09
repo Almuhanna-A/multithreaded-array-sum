@@ -1,0 +1,30 @@
+                                                                Explanation
+
+WHAT THE PROGRAM DOES
+
+This Phase 2 program is basically a small performance test: it computes the sum of cubes for every value in a big integer array, then repeats that same work with 1, 2, 4, 6, and 8 threads. For each thread count it measures the execution time, then prints speedup and % improvement compared to the single-thread run.
+
+HOW MULTITHREADING IS IMPLEMENTED
+
+The array gets split into N contiguous chunks. For each chunk, a Summer object computes the sum of cubes for its own range [start, end). Each Summer runs inside a Java Thread. After all threads are started, the main thread waits for them using join() and adds up the partial sums.
+
+To make sure the parallel version isn’t fast but wrong, the program compares each multithreaded result to the single-thread result and fails immediately if they don’t match.
+
+WHY SPEEDUP CHANGES WITH THREAD COUNT
+
+More threads can reduce runtime because multiple CPU cores can work on different chunks at the same time. But speedup is not perfectly linear because of:
+- Thread overhead (creating/starting/joining threads)
+- Scheduling/context switching costs
+- CPU/core limits (too many threads can cause contention)
+- Memory bandwidth/cache effects (large array walks can become memory-limited)
+
+In the results collected here, runtime keeps dropping from 1 -> 8 threads for both array sizes. Efficiency (speedup per thread) goes down as you add more threads, which is expected.
+
+HOW TIMING IS MEASURED 
+
+Timing uses System.nanoTime() and averages multiple trials for each thread count. There are also a couple warmup runs before timing, because the JVM can be slower before JIT compilation kicks in.
+
+MAX THREADS AFTER WHICH PERFORMANCE DECREASES
+
+For the required thread counts (1, 2, 4, 6, 8), performance did not get worse. The best time was at 8 threads in both runs. If you need the exact turning point, you’d have to test beyond 8 threads and see where average time stops improving.
+
