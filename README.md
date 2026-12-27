@@ -67,4 +67,4 @@ java ArraySum [size] [trials] [seed] [warmupRuns]
 Java (`Thread`, `Runnable`), no external dependencies
 
 ---
-Part of the [ahmim770.github.io](https://ahmim770.github.io) portfolio.
+Part of the [almuhanna-a.github.io](https://almuhanna-a.github.io) portfolio.
